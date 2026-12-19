@@ -1,0 +1,10 @@
+#!/bin/sh
+# Дата, имя хоста, пользователь и текущий каталог.
+set -eu
+
+{
+    date
+    hostname
+    whoami
+    pwd
+} | tee res1
