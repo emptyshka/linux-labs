@@ -1,0 +1,157 @@
+== VM1 ==
+active
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=668,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=668,fd=7))
+active
+maxauthtries 2
+permitrootlogin yes
+passwordauthentication no
+usedns no
+VM1
+enp0s8           UP             10.77.42.3/24
+
+== VM2 ==
+active
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=672,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=672,fd=7))
+active
+maxauthtries 2
+permitrootlogin yes
+passwordauthentication no
+usedns no
+VM2
+enp0s8           UP             10.77.42.4/24
+
+== Связь ==
+PING 10.77.42.4 (10.77.42.4) 56(84) bytes of data.
+64 bytes from 10.77.42.4: icmp_seq=1 ttl=64 time=0.795 ms
+64 bytes from 10.77.42.4: icmp_seq=2 ttl=64 time=0.577 ms
+
+--- 10.77.42.4 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.577/0.686/0.795/0.109 ms
+PING 10.77.42.3 (10.77.42.3) 56(84) bytes of data.
+64 bytes from 10.77.42.3: icmp_seq=1 ttl=64 time=0.240 ms
+64 bytes from 10.77.42.3: icmp_seq=2 ttl=64 time=1.46 ms
+
+--- 10.77.42.3 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1016ms
+rtt min/avg/max/mdev = 0.240/0.848/1.456/0.608 ms
+
+== Терминалы ==
+root
+/dev/pts/1
+agr-1
+/dev/pts/0
+
+== Сеансы ==
+root     sshd         2026-12-19 16:48 (10.77.42.1)
+root     sshd pts/1   2026-12-19 16:48 (10.77.42.1)
+agr-1    sshd pts/0   2026-12-19 16:48 (10.77.42.1)
+Recv-Q Send-Q Local Address:Port Peer Address:Port
+0      0         10.77.42.3:22     10.77.42.1:52422
+0      196       10.77.42.3:22     10.77.42.1:52425
+0      0         10.77.42.3:22     10.77.42.1:52421
+
+== Вход с VM1 на VM2 ==
+VM2
+agr-2
+Recv-Q Send-Q Local Address:Port Peer Address:Port
+0      0         10.77.42.4:22     10.77.42.3:48416
+uid=1001(agr-2) gid=1001(agr-2) groups=1001(agr-2),27(sudo)
+Connection to 10.77.42.4 closed.
+
+== Права доступа ==
+u1: changed and removed note
+drwxrwsr-x  5 root  writers   4096 Dec 19 16:49 /DATA
+drwxrwxrwt  2 root  writers   4096 Dec 19 16:48 /DATA/sec1
+drwxr-s---+ 2 agr-1 readers   4096 Dec 19 16:48 /DATA/sec2
+-rw-rw----+ 1 agr-1 readers      7 Dec 19 16:48 /DATA/sec2/test.txt
+drwxr-xr-x  2 root  writers   4096 Dec 19 16:48 /DATA/sec3
+-rwxr-sr-x  1 root  labedit 332608 Dec 19 16:48 /DATA/sec3/nano
+-rw-r--r--  1 u1    writers      3 Dec 19 16:48 /DATA/test1
+EDITED-lab
+OK
+-rw-rw----+ 1 agr-1 readers 14 Dec 19 16:49 /DATA/sec2/test.txt
+
+== Проверка прав ==
+OK
+touch: cannot touch '/DATA/test2': Permission denied
+rm: cannot remove '/DATA/sec1/test': Operation not permitted
+sec1: owner deleted test
+lab
+OK
+touch: cannot touch '/DATA/sec2/bad': Permission denied
+ls: cannot open directory '/DATA/sec2': Permission denied
+cat: /DATA/sec2/test.txt: Permission denied
+drwxrwsr-x  5 root  writers   4096 Dec 19 16:48 /DATA
+-rw-rw-r--  1 root  writers     17 Dec 19 16:48 /DATA/note
+drwxrwsrwt  2 root  writers   4096 Dec 19 16:48 /DATA/sec1
+drwxr-s---+ 2 agr-1 readers   4096 Dec 19 16:48 /DATA/sec2
+-rw-rw----+ 1 agr-1 readers      7 Dec 19 16:48 /DATA/sec2/test.txt
+drwxr-sr-x  2 root  writers   4096 Dec 19 16:48 /DATA/sec3
+-rwxr-sr-x  1 root  labedit 332608 Dec 19 16:48 /DATA/sec3/nano
+-rw-r--r--  1 u1    writers      3 Dec 19 16:48 /DATA/test1
+user::rwx
+group::r-x
+group:labedit:--x
+mask::r-x
+other::---
+default:user::rwx
+default:group::r--
+default:group:labedit:rw-
+default:mask::rw-
+default:other::---
+
+user::rw-
+group::r--
+group:labedit:rw-
+mask::rw-
+other::---
+
+uid=1002(u1) gid=1002(u1) groups=1002(u1),1007(writers),1008(readers)
+uid=1003(u2) gid=1003(u2) groups=1003(u2),1008(readers)
+
+== Итоговые параметры SSH ==
+PermitRootLogin no
+MaxAuthTries 2
+UseDNS no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+authorizedkeysfile .ssh/authorized_keys
+active
+u1 L 2026-12-19 0 99999 7 -1
+
+== Sudo ==
+/etc/sudoers: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/u1: parsed OK
+/usr/bin/passwd u2
+passwd root: denied
+id: denied
+passwd without user: denied
+
+== Сеанс на VM2 ==
+active
+LISTEN 0      4096         0.0.0.0:80        0.0.0.0:*
+LISTEN 0      4096            [::]:80           [::]:*
+agr-2    pts/0        10.77.42.3       Sat Dec 19 16:48 - 16:48  (00:00)
+reboot   system boot  6.12.117+deb13-a Sat Dec 19 16:47 - still running
+reboot   system boot  6.12.117+deb13-a Sat Dec 19 16:43 - 16:44  (00:00)
+reboot   system boot  6.12.117+deb13-a Fri Dec 18 23:31 - 23:31  (00:00)
+root     tty1                          Sat Dec 12 22:36 - 22:41  (00:04)
+reboot   system boot  6.12.117+deb13-a Sat Dec 12 22:36 - 22:41  (00:04)
+reboot   system boot  6.12.117+deb13-a Sat Dec 12 22:34 - 22:34  (00:00)
+root     tty1                          Sat Dec 12 22:32 - crash
+uid=1001(agr-2) gid=1001(agr-2) groups=1001(agr-2),27(sudo)
+
+== Туннель на хосте ==
+200 http://127.0.0.1:8888/
+
+== Туннель в Debian ==
+200 http://127.0.0.80:8888/
+Exit request sent.
