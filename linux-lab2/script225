@@ -1,0 +1,18 @@
+#!/bin/bash
+for app in nano vi links; do
+    command -v "$app" >/dev/null || {
+        echo "Не установлен $app" >&2
+        exit 1
+    }
+done
+while true; do
+    echo "1) nano  2) vi  3) links  4) Выход"
+    read -r choice || exit
+    case $choice in
+        1) nano ;;
+        2) vi ;;
+        3) links ;;
+        4) exit 0 ;;
+        *) echo "Введите номер от 1 до 4" ;;
+    esac
+done

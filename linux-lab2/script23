@@ -1,0 +1,15 @@
+#!/bin/bash
+n=100000
+multiply() {
+    bc > /dev/null <<EOF_BC
+scale=10
+x=1.2345678901
+for (i=0; i<$n; i++) y=x*x
+EOF_BC
+}
+start=$(date +%s%N)
+multiply || exit 1
+ns=$(($(date +%s%N) - start))
+seconds=$(bc <<< "scale=9; $ns/1000000000")
+rate=$(bc <<< "scale=2; $n*1000000000/$ns")
+echo "$n операций за $seconds с, $rate FLOPS"

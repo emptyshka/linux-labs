@@ -1,0 +1,23 @@
+Sat Dec 19 16:39:35 MSK 2026
+User: root
+Host: lab2-debian
+Linux 6.12.117+deb13-arm64 aarch64
+Bits: 64
+Debian GNU/Linux 13 (trixie)
+CPU(s):                                  4
+Model name:                              -
+CPU MHz: n/a
+L1/L2/L3 cache: n/a
+Logical CPUs: 4
+MemTotal:        2012264 kB
+board_name: n/a
+bios_version: n/a
+bios_date: n/a
+PCI:
+00:00.0 VGA compatible controller: VMware SVGA II Adapter (Fusion)
+00:01.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:02.0 Audio device: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller (rev 01)
+00:03.0 SCSI storage controller: Red Hat, Inc. Virtio 1.0 SCSI (rev 01)
+00:04.0 PCI bridge: Intel Corporation 82801 Mobile PCI Bridge (rev f2)
+00:06.0 USB controller: Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller
+00:08.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)

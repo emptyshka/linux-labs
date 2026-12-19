@@ -1,0 +1,8 @@
+#!/bin/bash
+[[ $# == 3 && $3 =~ ^[0-9]+$ ]] || exit 1
+[[ -f $1 && -r $1 ]] || exit 1
+case $2 in
+    h) head -n "$3" -- "$1" 2>/dev/null ;;
+    t) tail -n "$3" -- "$1" 2>/dev/null ;;
+    *) exit 1 ;;
+esac

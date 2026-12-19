@@ -1,0 +1,11 @@
+#!/bin/bash
+count=0
+while read -r n; do
+    [[ $n =~ ^[+-]?[0-9]+$ ]] || continue
+    ((count++))
+    if [[ $n == *[02468] ]]; then
+        echo "$count"
+        exit 0
+    fi
+done
+exit 1

@@ -1,0 +1,6 @@
+#!/bin/bash
+lines=()
+while IFS= read -r line && [[ $line != q ]]; do
+    lines+=("$line")
+done
+printf '%s\n' "${lines[*]}"

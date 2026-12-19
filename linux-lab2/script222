@@ -1,0 +1,6 @@
+#!/bin/bash
+[[ $# == 3 ]] || exit 1
+for n in "$@"; do
+    [[ $n =~ ^[+-]?[0-9]+$ ]] || exit 1
+done
+printf '%s\n' "$@" | sed 's/^+//' | sort -nr | head -1
