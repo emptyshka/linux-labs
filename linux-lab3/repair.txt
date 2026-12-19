@@ -1,0 +1,11 @@
+d8=$(readlink -f /dev/disk/by-path/pci-0000:00:10.0-ata-9)
+test "$(blockdev --getsize64 "$d8")" = 2147483648
+test -z "$(wipefs -n "$d8")"
+lvchange -ay --activationmode degraded gr02/vol02
+mount /dev/gr02/vol02 /mnt/vol7
+cat /mnt/vol7/proof.txt
+pvcreate "$d8"
+vgextend gr02 "$d8"
+lvconvert --repair -y gr02/vol02 "$d8"
+vgreduce --removemissing gr02
+lvs -a -o name,attr,devices,copy_percent gr02

@@ -1,0 +1,355 @@
+== Диски и файловая система ==
+Disk	Bytes	Sector	Sectors
+sda	26843545600	512	52428800
+sdb	2147483648	512	4194304
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        23G  1.1G   20G   6% /
+efivarfs        256K   15K  242K   6% /sys/firmware/efi/efivars
+/dev/sda2       977M  9.6M  968M   1% /boot/efi
+/dev/sdb1       974M  284K  906M   1% /mount/disk1
+Filesystem magic number:  0xEF53
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Filesystem state:         clean
+Inode count:              1490944
+Block count:              5959168
+Reserved block count:     297958
+Free blocks:              5536923
+Free inodes:              1456685
+Last write time:          Sat Dec 19 16:41:08 2026
+Mount count:              8
+First inode:              11
+Filesystem      Inodes IUsed   IFree IUse% Mounted on
+/dev/sda3      1490944 34267 1456677    3% /
+tune2fs 1.47.2 (1-Jan-2025)
+Setting reserved blocks percentage to 1% (59591 blocks)
+Reserved block count:     59591
+First inode:              11
+tune2fs 1.47.2 (1-Jan-2025)
+Setting reserved blocks count to 297958
+Reserved block count:     297958
+sdb1  2048 1073741824
+Partition #1 contains a ext4 signature.
+N: unknown command
+sdb1  2048 2146435072
+Block count:              262144
+Block size:               4096
+/dev/sdb1: 13/65536 files (0.0% non-contiguous), 13020/262144 blocks
+resize2fs 1.47.2 (1-Jan-2025)
+Resizing the filesystem on /dev/sdb1 to 524032 (4k) blocks.
+The filesystem on /dev/sdb1 is now 524032 (4k) blocks long.
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1       2.0G  284K  1.9G   1% /mount/disk1
+lab2-debian
+
+== LVM ==
+Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-4" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-5" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-6" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-7" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-8" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-9" successfully created.
+  Physical volume "/dev/disk/by-path/pci-0000:00:10.0-ata-10" successfully created.
+  Volume group "gr01" successfully created
+  Logical volume "vol01" created.
+  Volume group "gr03" successfully created
+  Logical volume "vol01" created.
+  Volume group "gr02" successfully created
+  Logical volume "vol02" created.
+NAME                   SIZE FSTYPE      MOUNTPOINT
+sda                      2G
+`-sda1                   2G ext4
+sdb                     25G
+|-sdb1                  16M
+|-sdb2                 977M vfat        /boot/efi
+|-sdb3                22.7G ext4        /
+`-sdb4                 1.3G swap        [SWAP]
+sdc                      2G LVM2_member
+`-gr01-vol01             4G ext4        /mnt/vol05
+sdd                      2G LVM2_member
+`-gr01-vol01             4G ext4        /mnt/vol05
+sde                      2G LVM2_member
+`-gr03-vol01             4G ext4        /mnt/vol06
+sdf                      2G LVM2_member
+`-gr03-vol01             4G ext4        /mnt/vol06
+sdg                      2G LVM2_member
+|-gr02-vol02_rmeta_0     4M
+| `-gr02-vol02         1.9G ext4        /mnt/vol7
+`-gr02-vol02_rimage_0  1.9G
+  `-gr02-vol02         1.9G ext4        /mnt/vol7
+sdh                      2G LVM2_member
+|-gr02-vol02_rmeta_1     4M
+| `-gr02-vol02         1.9G ext4        /mnt/vol7
+`-gr02-vol02_rimage_1  1.9G
+  `-gr02-vol02         1.9G ext4        /mnt/vol7
+sdi                      2G LVM2_member
+  VG   #PV Ext   VSize    VFree
+  gr01   2 4.00m 4088.00m      0m
+  gr02   2 4.00m 4088.00m 280.00m
+  gr03   2 4.00m 4088.00m      0m
+  VG   LV    LSize  Type    #Str Cpy%Sync
+  gr01 vol01  3.99g linear     1
+  gr01 vol01  3.99g linear     1
+  gr02 vol02 <1.86g raid1      2 6.25
+  gr03 vol01  3.99g striped    2
+Filesystem             Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-vol01 ext4  3.9G  1.1M  3.7G   1% /mnt/vol05
+/dev/mapper/gr03-vol01 ext4  3.9G  1.1M  3.7G   1% /mnt/vol06
+/dev/mapper/gr02-vol02 ext4  1.8G  496K  1.7G   1% /mnt/vol7
+  Volume group "gr01" successfully extended
+  Size of logical volume gr01/vol01 changed from 3.99 GiB (1022 extents) to <5.99 GiB (1533 extents).
+  Logical volume gr01/vol01 successfully resized.
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/gr01/vol01 is mounted on /mnt/vol05; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/gr01/vol01 is now 1569792 (4k) blocks long.
+
+NAME                   SIZE FSTYPE      MOUNTPOINT
+sda                      2G
+`-sda1                   2G ext4
+sdb                     25G
+|-sdb1                  16M
+|-sdb2                 977M vfat        /boot/efi
+|-sdb3                22.7G ext4        /
+`-sdb4                 1.3G swap        [SWAP]
+sdc                      2G LVM2_member
+`-gr01-vol01             6G ext4        /mnt/vol05
+sdd                      2G LVM2_member
+`-gr01-vol01             6G ext4        /mnt/vol05
+sde                      2G LVM2_member
+`-gr03-vol01             4G ext4        /mnt/vol06
+sdf                      2G LVM2_member
+`-gr03-vol01             4G ext4        /mnt/vol06
+sdg                      2G LVM2_member
+|-gr02-vol02_rmeta_0     4M
+| `-gr02-vol02         1.9G ext4        /mnt/vol7
+`-gr02-vol02_rimage_0  1.9G
+  `-gr02-vol02         1.9G ext4        /mnt/vol7
+sdh                      2G LVM2_member
+|-gr02-vol02_rmeta_1     4M
+| `-gr02-vol02         1.9G ext4        /mnt/vol7
+`-gr02-vol02_rimage_1  1.9G
+  `-gr02-vol02         1.9G ext4        /mnt/vol7
+sdi                      2G LVM2_member
+`-gr01-vol01             6G ext4        /mnt/vol05
+  VG   #PV Ext   VSize    VFree
+  gr01   3 4.00m 6132.00m      0m
+  gr02   2 4.00m 4088.00m 280.00m
+  gr03   2 4.00m 4088.00m      0m
+  VG   LV    LSize  Type    #Str Cpy%Sync
+  gr01 vol01 <5.99g linear     1
+  gr01 vol01 <5.99g linear     1
+  gr01 vol01 <5.99g linear     1
+  gr02 vol02 <1.86g raid1      2 6.25
+  gr03 vol01  3.99g striped    2
+Filesystem             Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-vol01 ext4  5.9G  1.1M  5.6G   1% /mnt/vol05
+/dev/mapper/gr03-vol01 ext4  3.9G  1.1M  3.7G   1% /mnt/vol06
+/dev/mapper/gr02-vol02 ext4  1.8G  496K  1.7G   1% /mnt/vol7
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda3 during installation
+UUID=b03e0d0e-ebc7-4187-8a19-27a86443ec86 /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/sda2 during installation
+UUID=F7F6-58D1  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/sda4 during installation
+UUID=e8a58aeb-377c-43ea-a0eb-7b2594ac26de none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+/dev/gr01/vol01 /mtn/vol5 ext4 defaults,nofail 0 2
+/dev/gr03/vol01 /mtn/vol6 ext4 defaults,nofail 0 2
+/dev/gr02/vol02 /mtn/vol7 ext4 defaults,nofail,x-systemd.device-timeout=8s 0 2
+
+== Автомонтирование ==
+Filesystem              Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-vol01  5.9G  1.1M  5.6G   1% /mtn/vol5
+/dev/mapper/gr03-vol01  3.9G  1.1M  3.7G   1% /mtn/vol6
+/dev/mapper/gr02-vol02  1.8G  500K  1.7G   1% /mtn/vol7
+Linux Lab 3: mirror intact
+  VG   LV    LSize  Type    Cpy%Sync
+  gr01 vol01 <5.99g linear
+  gr01 vol01 <5.99g linear
+  gr01 vol01 <5.99g linear
+  gr02 vol02 <1.86g raid1   89.02
+  gr03 vol01  3.99g striped
+  PV         VG   PSize
+  /dev/sdc   gr01 <2.00g
+  /dev/sdd   gr03 <2.00g
+  /dev/sde   gr03 <2.00g
+  /dev/sdf   gr02 <2.00g
+  /dev/sdg   gr01 <2.00g
+  /dev/sdh   gr02 <2.00g
+  /dev/sdi   gr01 <2.00g
+lrwxrwxrwx 1 root root 9 Dec 19 16:44 /dev/disk/by-path/pci-0000:00:10.0-ata-9 -> ../../sdh
+
+== До замены диска ==
+Linux Lab 3: mirror intact
+  LV               Devices                             Cpy%Sync
+  vol02            vol02_rimage_0(0),vol02_rimage_1(0) 100.00
+  [vol02_rimage_0] /dev/sdf(1)
+  [vol02_rimage_1] /dev/sdh(1)
+  [vol02_rmeta_0]  /dev/sdf(0)
+  [vol02_rmeta_1]  /dev/sdh(0)
+
+== Отказ диска ==
+vol7 not mounted
+Dec 19 16:45:04 lab2-debian systemd[1]: Expecting device dev-gr02-vol02.device - /dev/gr02/vol02...
+Dec 19 16:45:04 lab2-debian lvm[336]:   WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+Dec 19 16:45:04 lab2-debian lvm[447]: PV /dev/sdg online, VG gr02 incomplete (need 1).
+Dec 19 16:45:12 lab2-debian systemd[1]: dev-gr02-vol02.device: Job dev-gr02-vol02.device/start timed out.
+Dec 19 16:45:12 lab2-debian systemd[1]: Timed out waiting for device dev-gr02-vol02.device - /dev/gr02/vol02.
+Dec 19 16:45:12 lab2-debian systemd[1]: Dependency failed for mtn-vol7.mount - /mtn/vol7.
+Dec 19 16:45:12 lab2-debian systemd[1]: mtn-vol7.mount: Job mtn-vol7.mount/start failed with result 'dependency'.
+Dec 19 16:45:12 lab2-debian systemd[1]: Dependency failed for systemd-fsck@dev-gr02-vol02.service - File System Check on /dev/gr02/vol02.
+Dec 19 16:45:12 lab2-debian systemd[1]: systemd-fsck@dev-gr02-vol02.service: Job systemd-fsck@dev-gr02-vol02.service/start failed with result 'dependency'.
+Dec 19 16:45:12 lab2-debian systemd[1]: dev-gr02-vol02.device: Job dev-gr02-vol02.device/start failed with result 'timeout'.
+NAME          SIZE FSTYPE      MOUNTPOINT
+sda            25G
+|-sda1         16M
+|-sda2        977M vfat        /boot/efi
+|-sda3       22.7G ext4        /
+`-sda4        1.3G swap        [SWAP]
+sdb             2G LVM2_member
+`-gr01-vol01    6G ext4        /mtn/vol5
+sdc             2G
+`-sdc1          2G ext4
+sdd             2G LVM2_member
+`-gr03-vol01    4G ext4        /mtn/vol6
+sde             2G LVM2_member
+`-gr01-vol01    6G ext4        /mtn/vol5
+sdf             2G LVM2_member
+`-gr03-vol01    4G ext4        /mtn/vol6
+sdg             2G LVM2_member
+sdh             2G
+sdi             2G LVM2_member
+`-gr01-vol01    6G ext4        /mtn/vol5
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+  PV         VG   Fmt  Attr PSize  PFree
+  /dev/sdb   gr01 lvm2 a--  <2.00g      0
+  /dev/sdd   gr03 lvm2 a--  <2.00g      0
+  /dev/sde   gr01 lvm2 a--  <2.00g      0
+  /dev/sdf   gr03 lvm2 a--  <2.00g      0
+  /dev/sdg   gr02 lvm2 a--  <2.00g 140.00m
+  /dev/sdi   gr01 lvm2 a--  <2.00g      0
+  [unknown]  gr02 lvm2 a-m  <2.00g 140.00m
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+  LV               Attr       Devices                             Cpy%Sync
+  vol02            rwi---r-p- vol02_rimage_0(0),vol02_rimage_1(0)
+  [vol02_rimage_0] Iwi---r--- /dev/sdg(1)
+  [vol02_rimage_1] Iwi---r-p- [unknown](1)
+  [vol02_rmeta_0]  ewi---r--- /dev/sdg(0)
+  [vol02_rmeta_1]  ewi---r-p- [unknown](0)
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+  --- Physical volume ---
+  PV Name               /dev/sdg
+  VG Name               gr02
+  PV Size               2.00 GiB / not usable 4.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              511
+  Free PE               35
+  Allocated PE          476
+  PV UUID               tK4LLU-1VKh-DJF6-32Na-EaWe-UASv-j6ZBdm
+
+  --- Physical volume ---
+  PV Name               [unknown]
+  VG Name               gr02
+  PV Size               2.00 GiB / not usable 4.00 MiB
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+  --- Logical volume ---
+  LV Path                /dev/gr02/vol02
+  LV Name                vol02
+  VG Name                gr02
+  LV UUID                4yScwD-Uwc8-Tqm0-pUgP-Lbt3-H8Am-wHxd6b
+  LV Write Access        read/write
+  LV Creation host, time lab2-debian, 2026-12-19 16:43:49 +0300
+  LV Status              NOT available (partial)
+  LV Size                <1.86 GiB
+  Current LE             475
+  Mirrored volumes       2
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to /dev/sdh).
+  --- Volume group ---
+  VG Name               gr02
+  System ID
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  3
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               0
+  Max PV                0
+  Cur PV                2
+  Act PV                1
+  VG Size               3.99 GiB
+
+== Восстановление ==
+Linux Lab 3: mirror intact
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to [unknown]).
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  Faulty devices in gr02/vol02 successfully replaced.
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  WARNING: VG gr02 is missing PV j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis (last written to [unknown]).
+  WARNING: Couldn't find device with uuid j6BoAq-KnGX-4cDi-kDlr-oGqW-phmR-3Z8Xis.
+  Wrote out consistent volume group gr02.
+  LV               Attr       Devices                             Cpy%Sync
+  vol02            rwi-aor--- vol02_rimage_0(0),vol02_rimage_1(0) 6.25
+  [vol02_rimage_0] iwi-aor--- /dev/sdg(1)
+  [vol02_rimage_1] Iwi-aor--- /dev/sdh(1)
+  [vol02_rmeta_0]  ewi-aor--- /dev/sdg(0)
+  [vol02_rmeta_1]  ewi-aor--- /dev/sdh(0)
+
+== После синхронизации ==
+LV               Attr       Devices                             Cpy%Sync
+  vol02            rwi-aor--- vol02_rimage_0(0),vol02_rimage_1(0) 100.00
+  [vol02_rimage_0] iwi-aor--- /dev/sdg(1)
+  [vol02_rimage_1] iwi-aor--- /dev/sdh(1)
+  [vol02_rmeta_0]  ewi-aor--- /dev/sdg(0)
+  [vol02_rmeta_1]  ewi-aor--- /dev/sdh(0)
+Linux Lab 3: mirror intact
+  PV         VG
+  /dev/sdb   gr01
+  /dev/sdd   gr03
+  /dev/sde   gr01
+  /dev/sdf   gr03
+  /dev/sdg   gr02
+  /dev/sdh   gr02
+  /dev/sdi   gr01
+
+== Снимок ==
+Logical volume "snap05" created.
+  LV     Origin LSize  Data%
+  snap05 vol01   1.00g 0.01
+  vol01         <5.99g
+
+== Сравнение ==
+Original
+2026-12-19 16:46:44
+2026-12-19 16:46:47
+2026-12-19 16:46:50
+2026-12-19 16:46:53
+Snapshot
+2026-12-19 16:46:44
+2026-12-19 16:46:47
+  Logical volume "snap05" successfully removed.
+Linux Lab 3: mirror intact
