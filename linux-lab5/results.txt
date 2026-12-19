@@ -1,0 +1,29 @@
+== До настройки ==
+site wordpress:6.8-php8.3-apache Up 20 seconds 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+db mysql:8.0 Up 20 seconds 3306/tcp, 33060/tcp
+site 0.01% 28.45MiB / 1.919GiB
+db 0.76% 420.5MiB / 1.919GiB
+/db 0 0
+/site 0 0
+200 http://127.0.0.1:8080/wp-admin/install.php
+8.3.28
+
+== После настройки ==
+site wordpress:6.8-php8.3-apache Up 58 seconds 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+db mysql:8.0 Up 58 seconds 3306/tcp, 33060/tcp
+site 0.00% 79.8MiB / 1.919GiB
+db 0.22% 440.1MiB / 1.919GiB
+/db 0 0
+/site 0 0
+200 http://127.0.0.1:8080/
+8.3.28
+
+== После замены контейнеров ==
+site wordpress:6.8-php8.3-apache Up 35 seconds 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+db mysql:8.0 Up 36 seconds 3306/tcp, 33060/tcp
+site 0.02% 32.88MiB / 384MiB
+db 0.39% 353.6MiB / 512MiB
+/db 300000000 536870912
+/site 300000000 402653184
+200 http://127.0.0.1:8080/
+8.3.28
